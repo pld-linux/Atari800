@@ -1,0 +1,22 @@
+--- atari800-7.1.2/configure.ac~	2026-07-26 20:41:02.000000000 +0200
++++ atari800-7.1.2/configure.ac	2026-08-31 14:28:30.440431561 +0200
+@@ -433,7 +433,7 @@
+     default)
+         if [[ "$a8_host" != "dos" ]]; then
+ dnl In DJGPP building with zlib fails with -ansi.
+-            CFLAGS="$CFLAGS -ansi"
++            CFLAGS="$CFLAGS -std=c99"
+         fi
+         CFLAGS="$CFLAGS -pedantic -Wmissing-declarations -Wmissing-prototypes -Wstrict-prototypes -Winline"
+         if [[ "$a8_host" != "beos" ]]; then
+--- atari800-7.2.1/src/ui_basic.c~	2026-12-01 14:09:13.809009789 +0100
++++ atari800-7.2.1/src/ui_basic.c	2026-12-01 14:09:27.031731988 +0100
+@@ -538,7 +538,7 @@
+ 
+ static int BasicUISelectInt(int default_value, int min_value, int max_value)
+ {
+-	static char item_values[100][4];
++	static char item_values[100][12];
+ 	static const char *items[100];
+ 	int value;
+ 	int nitems;

@@ -1,16 +1,17 @@
 Summary:	Atari 800 Emulator
 Summary(pl.UTF-8):	Emulator Atari 800
 Name:		Atari800
-Version:	6.1.0
+Version:	7.2.1
 Release:	0.1
 License:	GPL v2+
 Group:		Applications/Emulators
 #Source0Download: https://github.com/atari800/atari800/releases
-Source0:	https://github.com/atari800/atari800/releases/download/ATARI800_6_1_0/atari800-%{version}-src.tgz
-# Source0-md5:	75b39a1ad0b2d77f0a5d8920c4eeaa8c
+Source0:	https://github.com/atari800/atari800/releases/download/ATARI800_7_2_1/atari800-%{version}-src.tgz
+# Source0-md5:	3cae877b82ebe6fb6174f36254fbdf18
 Source1:	%{name}-chooser
 Patch0:		%{name}-romdir.patch
 Patch1:		%{name}-nodisk.patch
+Patch2:		%{name}-gcc.patch
 URL:		https://atari800.github.io/
 BuildRequires:	SDL-devel >= 1.2
 BuildRequires:	automake
@@ -68,6 +69,9 @@ obsługą dźwięku i joysticka.
 %setup -q -n atari800-%{version}
 #%%patch0 -p1
 %patch -P1 -p1
+%patch -P2 -p1
+autoreconf -f
+automake
 
 %build
 cp -f /usr/share/automake/config.sub .
@@ -77,8 +81,8 @@ cp -f /usr/share/automake/config.sub .
 	--enable-crashmenu \
 	--disable-silent-rules \
 	--disable-stereosound \
-	--with-sound=sdl \
-	--with-video=sdl
+	--with-sound=sdl2 \
+	--with-video=sdl2
 
 %{__make}
 
