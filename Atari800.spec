@@ -39,7 +39,7 @@ To jest emulator Atari 800, 800XL, 130XE i 5200.
 
 %prep
 %setup -q -n atari800-%{version}
-#%%patch0 -p1
+%patch -P0 -p1
 %patch -P1 -p1
 %patch -P2 -p1
 

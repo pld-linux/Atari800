@@ -1,37 +1,37 @@
---- atari800-4.2.0/src/atari.c.orig	2019-12-28 18:00:29.000000000 +0100
-+++ atari800-4.2.0/src/atari.c	2021-01-13 19:52:18.770209441 +0100
-@@ -423,24 +423,19 @@
+--- atari800-7.2.1/src/atari.c.orig	2026-12-03 21:44:08.917246904 +0100
++++ atari800-7.2.1/src/atari.c	2026-12-03 21:44:13.367222796 +0100
+@@ -485,22 +485,26 @@ int Atari800_Initialise(int *argc, char
+ 
  	/* try to find ROM images if the configuration file is not found
  	   or it does not specify some ROM paths (blank paths count as specified) */
- #ifndef ANDROID
--	SYSROM_FindInDir(".", TRUE); /* current directory */
+-	SYSROM_FindInDir(CFG_data_dir, TRUE);
  #if defined(unix) || defined(__unix__) || defined(__linux__)
  	SYSROM_FindInDir("/usr/share/atari800", TRUE);
-+#else
-+	SYSROM_FindInDir(".", TRUE); /* current directory */
  #endif
--	if (*argc > 0 && argv[0] != NULL) {
--		char atari800_exe_dir[FILENAME_MAX];
+-	if (atari800_exe_dir[0] != '\0') {
 -		char atari800_exe_rom_dir[FILENAME_MAX];
--		/* the directory of the Atari800 program */
--		Util_splitpath(argv[0], atari800_exe_dir, NULL);
 -		SYSROM_FindInDir(atari800_exe_dir, TRUE);
--		/* "rom" and "ROM" subdirectories of this directory */
++	{
++	    char home[FILENAME_MAX];
++	    if (Util_GetHomeDir(home, sizeof(home)) != NULL) {
++		char romdir[FILENAME_MAX], romdir2[FILENAME_MAX];
++	        Util_catpath(romdir, home, ".atari800");
++		SYSROM_FindInDir(romdir, TRUE);
+ 		/* "rom" and "ROM" subdirectories of this directory */
 -		Util_catpath(atari800_exe_rom_dir, atari800_exe_dir, "rom");
 -		SYSROM_FindInDir(atari800_exe_rom_dir, TRUE);
--/* skip "ROM" on systems that are known to be case-insensitive */
--#if !defined(DJGPP) && !defined(HAVE_WINDOWS_H)
++		Util_catpath(romdir2, romdir, "rom");
++		SYSROM_FindInDir(romdir2, TRUE);
+ /* skip "ROM" on systems that are known to be case-insensitive */
+ #if !defined(DJGPP) && !defined(HAVE_WINDOWS_H)
 -		Util_catpath(atari800_exe_rom_dir, atari800_exe_dir, "ROM");
 -		SYSROM_FindInDir(atari800_exe_rom_dir, TRUE);
--#endif
-+	{
-+		char rom_dir[FILENAME_MAX];
-+		char *home = getenv("HOME");
-+		if (home != NULL)
-+			Util_catpath(rom_dir, home, ".atari800");
-+		else
-+			strcpy(rom_dir, ".atari800");
-+		SYSROM_FindInDir(rom_dir, TRUE);
++		Util_catpath(romdir2, romdir, "ROM");
++		SYSROM_FindInDir(romdir2, TRUE);
+ #endif
++	    }
  	}
++	SYSROM_FindInDir(CFG_data_dir, TRUE);
+ #else
+ 	got_config = TRUE; /* pretend we got a config file -- not needed in Android */
  #endif /* ANDROID */
- 
