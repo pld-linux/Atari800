@@ -1,13 +1,13 @@
 Summary:	Atari 800 Emulator
 Summary(pl.UTF-8):	Emulator Atari 800
 Name:		Atari800
-Version:	7.2.1
+Version:	7.3.1
 Release:	1
 License:	GPL v2+
 Group:		Applications/Emulators
 #Source0Download: https://github.com/atari800/atari800/releases
-Source0:	https://github.com/atari800/atari800/releases/download/ATARI800_7_2_1/atari800-%{version}-src.tgz
-# Source0-md5:	3cae877b82ebe6fb6174f36254fbdf18
+Source0:	https://github.com/atari800/atari800/releases/download/ATARI800_7_3_1/atari800-%{version}-src.tgz
+# Source0-md5:	4b6d71d14161333d80d2d0a172bd73ff
 Patch0:		%{name}-romdir.patch
 Patch1:		%{name}-nodisk.patch
 Patch2:		%{name}-gcc.patch
