@@ -1,13 +1,13 @@
 Summary:	Atari 800 Emulator
 Summary(pl.UTF-8):	Emulator Atari 800
 Name:		Atari800
-Version:	7.3.1
+Version:	7.3.3
 Release:	1
 License:	GPL v2+
 Group:		Applications/Emulators
 #Source0Download: https://github.com/atari800/atari800/releases
-Source0:	https://github.com/atari800/atari800/releases/download/ATARI800_7_3_1/atari800-%{version}-src.tgz
-# Source0-md5:	4b6d71d14161333d80d2d0a172bd73ff
+Source0:	https://github.com/atari800/atari800/releases/download/ATARI800_7_3_3/atari800-%{version}-src.tgz
+# Source0-md5:	0851b1cbd9643f91c48c815307e42c36
 Patch0:		%{name}-romdir.patch
 Patch1:		%{name}-nodisk.patch
 Patch2:		%{name}-gcc.patch
@@ -52,7 +52,6 @@ To jest emulator Atari 800, 800XL, 130XE i 5200.
 	--target=default \
 	--enable-crashmenu \
 	--disable-silent-rules \
-	--disable-stereosound \
 	--with-sound=sdl2 \
 	--with-video=sdl2
 
